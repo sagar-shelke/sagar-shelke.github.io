@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T08:53:22Z",
+  "syncedAt": "2026-12-27T17:54:06Z",
   "profile": {
     "login": "sagar-shelke",
     "name": "Sagar Shelke",
@@ -44,6 +44,33 @@
   },
   "repos": [
     {
+      "id": 1452935882,
+      "name": "personal-expense-tracker",
+      "displayName": "Personal Expense Tracker",
+      "fullName": "sagar-shelke/personal-expense-tracker",
+      "url": "https://github.com/sagar-shelke/personal-expense-tracker",
+      "homepage": null,
+      "description": null,
+      "readmeSummary": "A private Telegram bot that turns short messages into rows in Google Sheets.",
+      "summary": "A private Telegram bot that turns short messages into rows in Google Sheets.",
+      "language": "Python",
+      "languages": [
+        "Python"
+      ],
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "isArchived": false,
+      "isPortfolioRepo": false,
+      "isEmpty": false,
+      "isRecent": true,
+      "createdAt": "2026-11-10T16:49:55Z",
+      "updatedAt": "2026-11-16T19:36:13Z",
+      "pushedAt": "2026-12-27T09:11:04Z",
+      "defaultBranch": "main"
+    },
+    {
       "id": 775129439,
       "name": "sagar-shelke.github.io",
       "displayName": "Sagar Shelke.github.io",
@@ -53,9 +80,9 @@
       "description": "Personal Portfolio",
       "readmeSummary": null,
       "summary": "Personal Portfolio",
-      "language": "HTML",
+      "language": "Python",
       "languages": [
-        "HTML"
+        "Python"
       ],
       "topics": [],
       "stars": 0,
@@ -66,8 +93,8 @@
       "isEmpty": false,
       "isRecent": true,
       "createdAt": "2024-03-20T20:15:49Z",
-      "updatedAt": "2026-11-25T18:20:56Z",
-      "pushedAt": "2026-12-27T08:53:10Z",
+      "updatedAt": "2026-12-27T09:53:13Z",
+      "pushedAt": "2026-12-27T08:53:26Z",
       "defaultBranch": "main"
     },
     {
@@ -93,33 +120,6 @@
       "createdAt": "2026-12-02T14:39:34Z",
       "updatedAt": "2026-12-02T14:39:35Z",
       "pushedAt": "2026-12-02T14:39:38Z",
-      "defaultBranch": "main"
-    },
-    {
-      "id": 1452935882,
-      "name": "personal-expense-tracker",
-      "displayName": "Personal Expense Tracker",
-      "fullName": "sagar-shelke/personal-expense-tracker",
-      "url": "https://github.com/sagar-shelke/personal-expense-tracker",
-      "homepage": null,
-      "description": null,
-      "readmeSummary": "A private Telegram bot that turns short messages into rows in Google Sheets.",
-      "summary": "A private Telegram bot that turns short messages into rows in Google Sheets.",
-      "language": "Python",
-      "languages": [
-        "Python"
-      ],
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "isArchived": false,
-      "isPortfolioRepo": false,
-      "isEmpty": false,
-      "isRecent": true,
-      "createdAt": "2026-11-10T16:49:55Z",
-      "updatedAt": "2026-11-16T19:36:13Z",
-      "pushedAt": "2026-11-26T19:50:15Z",
       "defaultBranch": "main"
     },
     {
