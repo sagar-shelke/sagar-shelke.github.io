@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "sourceFile": null,
+    "resumeUrl": null,
+    "parserMode": "seed",
+    "lastUpdated": "2026-12-27"
+  },
+  "profile": {
+    "name": "Sagar Shelke",
+    "tagline": "Cloud Operations, FinOps and Data Analytics",
+    "summary": "About 6 years across data analytics and cloud operations. I automate and monitor cloud systems, and turn operational and spend data into dashboards.",
+    "metaDescription": "Sagar Shelke: cloud operations, FinOps and data analytics",
+    "ogTitle": "Sagar Shelke | Cloud, FinOps and Data",
+    "email": "shelkesagar6500@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sagar-shelke-6500abc/",
+    "github": "https://github.com/sagar-shelke",
+    "githubUsername": "sagar-shelke",
+    "location": "Pune, India",
+    "website": "https://sagar-shelke.github.io"
+  },
+  "glance": [
+    {
+      "label": "Current role",
+      "value": "Support Escalation Engineer (Cloud Automation and Observability), Persistent Systems"
+    },
+    {
+      "label": "Role fit",
+      "value": "FinOps Analyst, Cloud Operations Engineer, Business Intelligence or Senior Data Analyst"
+    },
+    {
+      "label": "Core skills",
+      "value": "AWS, GCP, Python, SQL, Power BI, CloudWatch, SaltStack, FinOps"
+    },
+    {
+      "label": "Credentials",
+      "value": "AWS Certified Cloud Practitioner; B.Tech in IT, COEP Technological University"
+    }
+  ],
+  "experience": [
+    {
+      "period": "Dec 2025 – Present",
+      "title": "Support Escalation Engineer",
+      "company": "Persistent Systems · Cloud Automation & Observability",
+      "highlights": [
+        "Embedded in the QAD Cloud Automation Team to improve production reliability",
+        "Automated configuration deployments with SaltStack and Rundeck",
+        "Built CloudWatch monitoring with VPN alerting, SNS and PagerDuty",
+        "Ran root cause analysis on critical production issues"
+      ]
+    },
+    {
+      "period": "Apr – Nov 2025",
+      "title": "Engineering Operations Data Analyst",
+      "company": "QAD India",
+      "highlights": [
+        "Built Icinga + Elasticsearch service health dashboards",
+        "Automated Private Cloud billing data ingestion for CloudZero with Python",
+        "Piped SonarQube metrics into Power BI with custom DAX",
+        "Maintained GCP ETL pipelines feeding Looker Studio"
+      ]
+    },
+    {
+      "period": "Aug 2023 – Apr 2025",
+      "title": "Supply Chain Data Analyst",
+      "company": "John Bean Technologies (JBT)",
+      "highlights": [
+        "Analyzed global spend on engineering materials",
+        "Forecast spend with regression and moving averages",
+        "Ran Excess & Obsolete analysis with ABC-XYZ classification",
+        "Built Power BI dashboards for stock visibility"
+      ]
+    },
+    {
+      "period": "Jul 2021 – Jul 2023",
+      "title": "Data Analyst, Supply Chain Data & Analytics",
+      "company": "Wood Mackenzie",
+      "highlights": [
+        "Classified and analyzed $100M+ in client spend data",
+        "Published Power BI spend and procurement dashboards",
+        "Worked with US and EMEA stakeholders",
+        "Twice received “Pat on the Back” awards"
+      ]
+    },
+    {
+      "period": "Dec 2020 – Jun 2021",
+      "title": "Data Analyst",
+      "company": "Verificient Solutions",
+      "highlights": [
+        "Monitored live examination data for ProctorTrack",
+        "Built daily reports in Excel and Power BI",
+        "Resolved live issues with development teams"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Cloud",
+      "items": "AWS (EC2, CloudWatch, SNS, VPC, S3, Cost Explorer), GCP (BigQuery, Buckets)"
+    },
+    {
+      "category": "Observability",
+      "items": "Grafana, Prometheus, Icinga, Elasticsearch, PagerDuty"
+    },
+    {
+      "category": "Automation and DevOps",
+      "items": "SaltStack, Rundeck, SonarQube, Shell scripting, GitLab, Git"
+    },
+    {
+      "category": "Data and BI",
+      "items": "Power BI, Tableau, Looker Studio, SQL, Excel"
+    },
+    {
+      "category": "Programming",
+      "items": "Python, Bash"
+    },
+    {
+      "category": "AI tools",
+      "items": "GitHub Copilot, Cursor AI, OpenAI APIs"
+    },
+    {
+      "category": "Practices",
+      "items": "Incident management, RCA, FinOps, prompt engineering"
+    }
+  ],
+  "featuredWork": {
+    "heading": "Selected work at QAD India",
+    "items": [
+      {
+        "title": "Observability dashboards",
+        "description": "Real-time service health, alert frequency, availability trends and SLO tracking.",
+        "stack": "Icinga · Elasticsearch"
+      },
+      {
+        "title": "Cloud billing pipelines",
+        "description": "Automated Private Cloud billing data ingestion with XML and YAML processing.",
+        "stack": "Python · CloudZero"
+      },
+      {
+        "title": "Code quality reporting",
+        "description": "Pipeline from SonarQube REST APIs to reliability, coverage, security and severity dashboards.",
+        "stack": "Python · Power BI · DAX"
+      },
+      {
+        "title": "Utilization analytics",
+        "description": "SQL staging tables and automated workflows behind heatmaps and time-series dashboards.",
+        "stack": "GCP · SQL · Looker Studio"
+      }
+    ]
+  },
+  "intro": {
+    "enabled": true,
+    "heading": "18-second intro",
+    "poster": "poster.jpg",
+    "ariaLabel": "Silent intro video summarizing Sagar Shelke's experience",
+    "sources": [
+      { "src": "intro.mp4", "type": "video/mp4" },
+      { "src": "intro.webm", "type": "video/webm" }
+    ]
+  },
+  "education": [
+    {
+      "label": "2015 – 2019",
+      "value": "B.Tech in Information Technology, COEP Technological University, Pune"
+    },
+    {
+      "label": "Certification",
+      "value": "AWS Certified Cloud Practitioner (CLF-C02)"
+    },
+    {
+      "label": "In progress",
+      "value": "AWS Solutions Architect Associate"
+    },
+    {
+      "label": "Courses",
+      "value": "Tableau 2022 A-Z (Udemy), Complete Python Developer in 2023 (Zero to Mastery), Data Literacy: Essentials of Power BI (Pluralsight)"
+    },
+    {
+      "label": "Community, 2018 – 2020",
+      "value": "Center and Project Coordinator at Bhumi, Pune. Supported an event with 2500+ participants. Awarded “Changemaker of the Year 2018-19”."
+    }
+  ]
+}

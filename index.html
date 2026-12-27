@@ -10,59 +10,779 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-/* layout: hero + video, pinned sideways career reel, grids */
-:root{color-scheme:dark;--bg:#0e1a2b;--panel:#15253b;--line:#27405f;--fg:#eaf2fb;--mute:#a4b8d0;--sig:#5be3c0;--amb:#ffb547}
+/* layout: hero, dynamic career reel, skills, selected work, live GitHub projects, video, education, contact */
+:root{color-scheme:dark;--bg:#0e1a2b;--panel:#15253b;--panel-hover:#192c46;--line:#27405f;--fg:#eaf2fb;--mute:#a4b8d0;--sig:#5be3c0;--amb:#ffb547}
 html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
 .w{max-width:1080px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.6rem,8vw,5.4rem);letter-spacing:-.02em}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);letter-spacing:-.02em}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:24px}
 a{color:var(--sig)}:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px}.logo{width:52px;height:52px}
-nav div{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none}
-header{padding-block:32px 24px}header p{max-width:60ch;color:var(--mute);font-size:1.1rem}.tag{color:var(--sig);font-weight:600}
-.btn,button{display:inline-block;background:var(--sig);color:var(--bg);border:1px solid var(--sig);border-radius:6px;padding:11px 20px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;margin:0 8px 8px 0}
-.alt{background:transparent;color:var(--sig)}
-video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;margin-top:24px}
-section{padding-block:72px;scroll-margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;border-block:1px solid var(--line);padding-block:28px}.stats b{display:block;font:700 2.4rem 'Space Grotesk',sans-serif;color:var(--amb)}.stats span{color:var(--mute)}
-#journey{padding-block:40px}.track{display:flex;flex-direction:column;gap:20px}
+nav div{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--fg)}
+header{padding-block:16px 0}header p{max-width:60ch;color:var(--mute);font-size:1.1rem}.tag{color:var(--sig);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn,button{display:inline-flex;align-items:center;gap:6px;background:var(--sig);color:var(--bg);border:1px solid var(--sig);border-radius:6px;padding:11px 20px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.alt{background:transparent;color:var(--sig)}.alt:hover{background:rgba(91,227,192,.1)}
+.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.ghost:hover{border-color:var(--sig);color:var(--sig)}
+video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+section{padding-block:64px;scroll-margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;border-block:1px solid var(--line);padding-block:22px;margin-bottom:24px}
+.stats b{display:block;font:700 2rem 'Space Grotesk',sans-serif;color:var(--amb);line-height:1.1}.stats span{color:var(--mute);font-size:14px}
+#journey{padding-block:56px}.track{display:flex;flex-direction:column;gap:20px}
 .reel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px}.reel ul{margin:6px 0;padding-left:18px}.when{color:var(--amb);margin:0;font-weight:600}.co{color:var(--mute);margin:0}.n{margin-top:auto;color:var(--mute);font-size:13px}
-.pinned #journey{padding:0}.pinned .stick{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.pinned .track{flex-direction:row;width:max-content;will-change:transform}.pinned .reel{width:min(440px,80vw)}
-.bar{height:3px;background:var(--line);margin-top:28px;display:none}.bar i{display:block;height:100%;background:var(--sig);width:0}.pinned .bar{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.card{border:1px solid var(--line);border-radius:10px;padding:24px}.card p{color:var(--mute)}small{color:var(--sig);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s ease,background-color .18s ease}
+.card:hover{border-color:rgba(91,227,192,.55);background:var(--panel-hover)}
+.card h3{font-size:1.2rem;line-height:1.25}
+.card p{color:var(--mute);margin:0;font-size:.96rem}
+small{color:var(--sig);font-size:13px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{margin-bottom:0}
+.sync-pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--sig);flex:0 0 auto}
+.sync-dot.live{background:var(--amb);box-shadow:0 0 0 4px rgba(255,181,71,.18)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chip{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.chip:hover{color:var(--fg);border-color:var(--sig)}
+.chip[aria-pressed="true"]{background:var(--sig);color:var(--bg);border-color:var(--sig)}
+.search{flex:1 1 200px;max-width:280px;margin-left:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:14px Inter,sans-serif}
+.search::placeholder{color:var(--mute)}
+.repo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.repo-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.badge.new{color:var(--amb);border-color:rgba(255,181,71,.45)}
+.badge.fork{color:var(--mute)}
+.repo-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mute);font-size:13px;margin-top:auto;padding-top:8px}
+.lang-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.repo-topics{display:flex;flex-wrap:wrap;gap:6px}
+.topic{font-size:12px;color:var(--sig);background:rgba(91,227,192,.08);border:1px solid rgba(91,227,192,.22);border-radius:999px;padding:1px 9px}
+.repo-links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:600;padding-top:4px;border-top:1px solid rgba(39,64,95,.7)}
+.repo-links a{text-decoration:none}.repo-links a:hover{text-decoration:underline}
+.empty-state{color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center}
+.notice{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.4);color:var(--fg);border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:20px}
 dl{margin:0}dl div{display:grid;grid-template-columns:220px 1fr;gap:6px 20px;border-top:1px solid var(--line);padding-block:16px}dt{font-weight:600;color:var(--sig)}dd{margin:0}
-@media(max-width:600px){dl div{grid-template-columns:1fr}}
+.glance{margin-top:24px}
+@media(max-width:640px){dl div{grid-template-columns:1fr}.search{max-width:none;margin-left:0}}
 .copy{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.copy span{user-select:all;font-size:1.15rem;overflow-wrap:anywhere}
-footer{color:var(--mute);font-size:13px;padding-block:24px;border-top:1px solid var(--line)}
-#journey{padding-block:56px}.glance{margin-top:22px}header{padding-block:16px 0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:13px;padding-block:24px;border-top:1px solid var(--line)}
+.skeleton{color:var(--mute);font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="w"><nav><svg class="logo" aria-label="SS logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0E1A2B"/><path d="M18 78 L36 78 L48 42 L62 88 L76 30 L86 60 L102 60" fill="none" stroke="#5BE3C0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="60" r="7" fill="#FFB547"/><text x="60" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#EAF2FB">SS</text></svg>
-<div><a href="#journey">Experience</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#contact">Contact</a></div></nav>
-<header><h1>Sagar Shelke</h1><p class="tag">Cloud Operations, FinOps and Data Analytics</p>
-<p>About 6 years across data analytics and cloud operations. I automate and monitor cloud systems, and turn operational and spend data into dashboards.</p>
-<button type="button" id="cp2">Copy email</button><a class="btn alt" href="https://www.linkedin.com/in/sagar-shelke-6500abc/" target="_blank" rel="noopener">LinkedIn</a>
-<dl class="glance"><div><dt>Current role</dt><dd>Support Escalation Engineer (Cloud Automation and Observability), Persistent Systems</dd></div><div><dt>Role fit</dt><dd>FinOps Analyst, Cloud Operations Engineer, Business Intelligence or Senior Data Analyst</dd></div><div><dt>Core skills</dt><dd>AWS, GCP, Python, SQL, Power BI, CloudWatch, SaltStack, FinOps</dd></div><div><dt>Credentials</dt><dd>AWS Certified Cloud Practitioner; B.Tech in IT, COEP Technological University</dd></div></dl>
-</header>
+<div class="w">
+  <nav>
+    <a href="#top" aria-label="Home">
+      <svg class="logo" aria-label="SS logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0E1A2B"/><path d="M18 78 L36 78 L48 42 L62 88 L76 30 L86 60 L102 60" fill="none" stroke="#5BE3C0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="60" r="7" fill="#FFB547"/><text x="60" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#EAF2FB">SS</text></svg>
+    </a>
+    <div>
+      <a href="#journey">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Selected Work</a>
+      <a href="#github">GitHub</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="top">
+    <div id="file-notice" class="notice" hidden></div>
+    <h1 id="hero-name">Sagar Shelke</h1>
+    <p class="tag" id="hero-tag">Cloud Operations, FinOps and Data Analytics</p>
+    <p id="hero-summary">Loading latest profile from resume data…</p>
+    <div class="actions" id="hero-actions">
+      <button type="button" id="cp2">Copy email</button>
+    </div>
+    <dl class="glance" id="glance-list"></dl>
+  </header>
 </div>
-<div id="wrap"><section id="journey"><div class="stick"><div class="w"><h2>Experience</h2><div class="track" id="track"><article class="reel"><p class="when">Dec 2025 – Present</p><h3>Support Escalation Engineer</h3><p class="co">Persistent Systems · Cloud Automation & Observability</p><ul><li>Embedded in the QAD Cloud Automation Team to improve production reliability</li><li>Automated configuration deployments with SaltStack and Rundeck</li><li>Built CloudWatch monitoring with VPN alerting, SNS and PagerDuty</li><li>Ran root cause analysis on critical production issues</li></ul></article><article class="reel"><p class="when">Apr – Nov 2025</p><h3>Engineering Operations Data Analyst</h3><p class="co">QAD India</p><ul><li>Built Icinga + Elasticsearch service health dashboards</li><li>Automated Private Cloud billing data ingestion for CloudZero with Python</li><li>Piped SonarQube metrics into Power BI with custom DAX</li><li>Maintained GCP ETL pipelines feeding Looker Studio</li></ul></article><article class="reel"><p class="when">Aug 2023 – Apr 2025</p><h3>Supply Chain Data Analyst</h3><p class="co">John Bean Technologies (JBT)</p><ul><li>Analyzed global spend on engineering materials</li><li>Forecast spend with regression and moving averages</li><li>Ran Excess & Obsolete analysis with ABC-XYZ classification</li><li>Built Power BI dashboards for stock visibility</li></ul></article><article class="reel"><p class="when">Jul 2021 – Jul 2023</p><h3>Data Analyst, Supply Chain Data & Analytics</h3><p class="co">Wood Mackenzie</p><ul><li>Classified and analyzed $100M+ in client spend data</li><li>Published Power BI spend and procurement dashboards</li><li>Worked with US and EMEA stakeholders</li><li>Twice received “Pat on the Back” awards</li></ul></article><article class="reel"><p class="when">Dec 2020 – Jun 2021</p><h3>Data Analyst</h3><p class="co">Verificient Solutions</p><ul><li>Monitored live examination data for ProctorTrack</li><li>Built daily reports in Excel and Power BI</li><li>Resolved live issues with development teams</li></ul></article></div><div class="bar"><i id="fill"></i></div></div></div></section></div>
-<div class="w"><section id="skills"><h2>Skills</h2><dl><div class="rise"><dt>Cloud</dt><dd>AWS (EC2, CloudWatch, SNS, VPC, S3, Cost Explorer), GCP (BigQuery, Buckets)</dd></div><div class="rise"><dt>Observability</dt><dd>Grafana, Prometheus, Icinga, Elasticsearch, PagerDuty</dd></div><div class="rise"><dt>Automation and DevOps</dt><dd>SaltStack, Rundeck, SonarQube, Shell scripting, GitLab, Git</dd></div><div class="rise"><dt>Data and BI</dt><dd>Power BI, Tableau, Looker Studio, SQL, Excel</dd></div><div class="rise"><dt>Programming</dt><dd>Python, Bash</dd></div><div class="rise"><dt>AI tools</dt><dd>GitHub Copilot, Cursor AI, OpenAI APIs</dd></div><div class="rise"><dt>Practices</dt><dd>Incident management, RCA, FinOps, prompt engineering</dd></div></dl></section>
-<section id="work"><h2>Selected work at QAD India</h2><div class="grid"><div class="card rise"><h3>Observability dashboards</h3><p>Real-time service health, alert frequency, availability trends and SLO tracking.</p><small>Icinga · Elasticsearch</small></div><div class="card rise"><h3>Cloud billing pipelines</h3><p>Automated Private Cloud billing data ingestion with XML and YAML processing.</p><small>Python · CloudZero</small></div><div class="card rise"><h3>Code quality reporting</h3><p>Pipeline from SonarQube REST APIs to reliability, coverage, security and severity dashboards.</p><small>Python · Power BI · DAX</small></div><div class="card rise"><h3>Utilization analytics</h3><p>SQL staging tables and automated workflows behind heatmaps and time-series dashboards.</p><small>GCP · SQL · Looker Studio</small></div></div></section>
-<section><h2>18-second intro</h2><video id="v" muted playsinline controls poster="poster.jpg" aria-label="Silent intro video summarizing Sagar Shelke's experience"><source src="intro.mp4" type="video/mp4"><source src="intro.webm" type="video/webm"></video></section>
-<section><h2>Education and learning</h2><dl><div><dt>2015 – 2019</dt><dd>B.Tech in Information Technology, COEP Technological University, Pune</dd></div><div><dt>Certification</dt><dd>AWS Certified Cloud Practitioner (CLF-C02)</dd></div><div><dt>In progress</dt><dd>AWS Solutions Architect Associate</dd></div><div><dt>Courses</dt><dd>Tableau 2022 A-Z (Udemy), Complete Python Developer in 2023 (Zero to Mastery), Data Literacy: Essentials of Power BI (Pluralsight)</dd></div><div><dt>Community, 2018 – 2020</dt><dd>Center and Project Coordinator at Bhumi, Pune. Supported an event with 2500+ participants. Awarded “Changemaker of the Year 2018-19”.</dd></div></dl></section>
-<section id="contact"><h2>Let's talk</h2><div class="copy"><span id="em">shelkesagar6500@gmail.com</span><button type="button" id="cp">Copy email</button></div>
-<div class="copy"><a href="https://www.linkedin.com/in/sagar-shelke-6500abc/" target="_blank" rel="noopener">linkedin.com/in/sagar-shelke-6500abc</a></div></section>
-<footer>© 2026 Sagar Shelke</footer></div>
+
+<div class="w">
+  <section id="journey">
+    <h2>Experience</h2>
+    <div class="track" id="experience-list"><p class="skeleton">Loading experience…</p></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl id="skills-list"></dl>
+  </section>
+
+  <section id="work">
+    <h2 id="work-heading">Selected work</h2>
+    <div class="grid" id="work-list"></div>
+  </section>
+
+  <section id="github">
+    <div class="sec-head">
+      <h2>GitHub Projects</h2>
+      <span class="sync-pill" id="gh-sync-pill"><span class="sync-dot" id="gh-sync-dot"></span><span id="gh-sync-text">Syncing…</span></span>
+    </div>
+    <div class="stats" id="gh-stats"></div>
+    <div class="controls" id="gh-controls">
+      <button type="button" class="chip" id="filter-recent" aria-pressed="true">Active repos</button>
+      <button type="button" class="chip" id="filter-all" aria-pressed="false">Include older</button>
+      <button type="button" class="chip" id="filter-forks" aria-pressed="false">Include forks</button>
+      <span id="lang-filters" style="display:contents"></span>
+      <input type="search" class="search" id="gh-search" placeholder="Search repos…" aria-label="Search GitHub repositories">
+    </div>
+    <div class="grid" id="gh-grid"><p class="skeleton">Loading GitHub repositories…</p></div>
+  </section>
+
+  <section id="intro-section" hidden>
+    <h2 id="intro-heading">18-second intro</h2>
+    <video id="intro-video" muted playsinline controls></video>
+  </section>
+
+  <section id="education">
+    <h2>Education and learning</h2>
+    <dl id="education-list"></dl>
+  </section>
+
+  <section id="contact">
+    <h2>Let's talk</h2>
+    <div class="copy">
+      <span id="em"></span>
+      <button type="button" id="cp">Copy email</button>
+    </div>
+    <div id="contact-links"></div>
+  </section>
+
+  <footer>
+    <span id="footer-copy">© 2026 Sagar Shelke</span>
+    <span id="footer-meta">Auto-synced from resume &amp; GitHub</span>
+  </footer>
+</div>
+
+<noscript>
+  <div class="w"><p class="notice">JavaScript is required to load the dynamic portfolio data from <code>data/resume.json</code> and <code>data/github.json</code>.</p></div>
+</noscript>
+
 <script>
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches,W=document.getElementById('journey'),T=document.getElementById('track'),F=document.getElementById('fill');let dist=0;
-function size(){document.body.classList.remove('pinned');W.style.height='';T.style.transform='';return;document.body.classList.add('pinned');dist=Math.max(0,T.scrollWidth-T.parentElement.clientWidth+40);W.style.height=(innerHeight+dist)+'px';move()}
-function move(){if(!document.body.classList.contains('pinned'))return;const p=Math.min(1,Math.max(0,-W.getBoundingClientRect().top/(dist||1)));T.style.transform=`translateX(${-p*dist}px)`;F.style.width=p*100+'%'}
-addEventListener('scroll',move,{passive:true});addEventListener('resize',size);size();document.fonts&&document.fonts.ready.then(size);
-if(!R){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:.2,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'});o.unobserve(e.target)}}));document.querySelectorAll('.rise,.pinned-off .reel,.reel').forEach(e=>o.observe(e))}
-for(const id of ['cp','cp2']){const b=document.getElementById(id);b.onclick=()=>{const s=()=>{const e=document.getElementById('em');e.scrollIntoView({block:'center'});getSelection().selectAllChildren(e);b.textContent='Email selected below'};navigator.clipboard?navigator.clipboard.writeText('shelkesagar6500@gmail.com').then(()=>b.textContent='Copied').catch(s):s()}}
+(() => {
+  'use strict';
+
+  const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DEFAULT_GH_USER = 'sagar-shelke';
+  const RECENT_DAYS = 730;
+  const LIVE_CACHE_KEY = 'gh_live_repos_v1';
+  const LIVE_CACHE_TTL_MS = 10 * 60 * 1000;
+
+  const LANG_COLORS = {
+    Python: '#3572a5',
+    JavaScript: '#f1e05a',
+    TypeScript: '#3178c6',
+    HTML: '#e34c26',
+    CSS: '#563d7c',
+    Shell: '#89e051',
+    Bash: '#89e051',
+    C: '#8b949e',
+    'C++': '#f34b7d',
+    Go: '#00add8',
+    Java: '#b07219',
+    SQL: '#e38c00',
+    Roff: '#ecdebe',
+    Makefile: '#427819',
+    Dockerfile: '#384d54',
+    HCL: '#844fba',
+    YAML: '#cb171e',
+  };
+
+  const ACRONYMS = {
+    ai: 'AI', api: 'API', aws: 'AWS', bi: 'BI', btech: 'B.Tech',
+    cli: 'CLI', css: 'CSS', gcp: 'GCP', html: 'HTML', js: 'JS',
+    llm: 'LLM', pdf: 'PDF', sql: 'SQL', sy: 'SY', ts: 'TS',
+    ui: 'UI', ux: 'UX', youtube: 'YouTube',
+  };
+
+  const state = {
+    email: 'shelkesagar6500@gmail.com',
+    ghUser: DEFAULT_GH_USER,
+    repos: [],
+    syncedAt: null,
+    liveUpdated: false,
+    profileStats: null,
+    view: 'recent', // 'recent' | 'all'
+    includeForks: false,
+    language: 'ALL',
+    query: '',
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function el(tag, attrs = {}, children = []) {
+    const node = document.createElement(tag);
+    for (const [key, val] of Object.entries(attrs)) {
+      if (val === null || val === undefined || val === false) continue;
+      if (key === 'text') node.textContent = val;
+      else if (key === 'class') node.className = val;
+      else if (key.startsWith('on') && typeof val === 'function') node.addEventListener(key.slice(2), val);
+      else node.setAttribute(key, String(val));
+    }
+    for (const child of Array.isArray(children) ? children : [children]) {
+      if (child === null || child === undefined || child === false) continue;
+      node.append(typeof child === 'string' ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+
+  function safeUrl(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    try {
+      const parsed = new URL(raw, location.href);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+    } catch (_) {}
+    return null;
+  }
+
+  function humanizeRepoName(name) {
+    return String(name || '')
+      .replace(/[-_]+/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .map((word) => {
+        const low = word.toLowerCase();
+        if (ACRONYMS[low]) return ACRONYMS[low];
+        if (word === word.toUpperCase() || /[A-Z]/.test(word.slice(1))) return word;
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
+      .join(' ');
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  function formatSyncTime(iso) {
+    if (!iso) return 'Not yet synced';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function isRecentIso(iso) {
+    if (!iso) return false;
+    const t = Date.parse(iso);
+    if (Number.isNaN(t)) return false;
+    return (Date.now() - t) <= RECENT_DAYS * 86400 * 1000;
+  }
+
+  function isFreshRepo(iso) {
+    if (!iso) return false;
+    const t = Date.parse(iso);
+    if (Number.isNaN(t)) return false;
+    return (Date.now() - t) <= 90 * 86400 * 1000;
+  }
+
+  function observeReveal(nodes) {
+    if (REDUCED_MOTION || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.animate(
+            [{ opacity: 0.25, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 520, easing: 'ease-out' }
+          );
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08 });
+    nodes.forEach((n) => io.observe(n));
+  }
+
+  function wireCopyButton(buttonId) {
+    const btn = $(buttonId);
+    if (!btn) return;
+    btn.onclick = () => {
+      const email = state.email;
+      const fallback = () => {
+        const em = $('em');
+        if (!em) return;
+        em.scrollIntoView({ block: 'center' });
+        const sel = getSelection();
+        if (sel) sel.selectAllChildren(em);
+        btn.textContent = 'Email selected below';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+          })
+          .catch(fallback);
+      } else {
+        fallback();
+      }
+    };
+  }
+
+  function renderResume(resume) {
+    const profile = resume.profile || {};
+    const meta = resume.meta || {};
+    state.email = profile.email || state.email;
+    state.ghUser = profile.githubUsername || DEFAULT_GH_USER;
+
+    if (profile.name) {
+      document.title = `${profile.name} Portfolio`;
+      $('hero-name').textContent = profile.name;
+    }
+    if (profile.metaDescription) {
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute('content', profile.metaDescription);
+    }
+    if (profile.ogTitle) {
+      const og = document.querySelector('meta[property="og:title"]');
+      if (og) og.setAttribute('content', profile.ogTitle);
+    }
+    if (profile.tagline) $('hero-tag').textContent = profile.tagline;
+    if (profile.summary) $('hero-summary').textContent = profile.summary;
+
+    // Hero actions
+    const actions = $('hero-actions');
+    actions.innerHTML = '';
+    actions.append(el('button', { type: 'button', id: 'cp2', text: 'Copy email' }));
+    if (safeUrl(profile.linkedin)) {
+      actions.append(el('a', { class: 'btn alt', href: safeUrl(profile.linkedin), target: '_blank', rel: 'noopener', text: 'LinkedIn' }));
+    }
+    if (safeUrl(profile.github)) {
+      actions.append(el('a', { class: 'btn alt', href: safeUrl(profile.github), target: '_blank', rel: 'noopener', text: 'GitHub' }));
+    }
+    if (meta.resumeUrl) {
+      actions.append(el('a', { class: 'btn ghost', href: meta.resumeUrl, target: '_blank', rel: 'noopener', download: '', text: 'Download Resume' }));
+    }
+    wireCopyButton('cp2');
+
+    // Glance list
+    const glance = $('glance-list');
+    glance.innerHTML = '';
+    for (const item of (resume.glance || [])) {
+      glance.append(el('div', {}, [
+        el('dt', { text: item.label || '' }),
+        el('dd', { text: item.value || '' }),
+      ]));
+    }
+
+    // Experience
+    const expList = $('experience-list');
+    expList.innerHTML = '';
+    const reels = [];
+    for (const role of (resume.experience || [])) {
+      const ul = el('ul');
+      for (const bullet of (role.highlights || [])) {
+        ul.append(el('li', { text: bullet }));
+      }
+      const card = el('article', { class: 'reel' }, [
+        el('p', { class: 'when', text: role.period || '' }),
+        el('h3', { text: role.title || '' }),
+        el('p', { class: 'co', text: role.company || '' }),
+        (role.highlights && role.highlights.length) ? ul : null,
+      ]);
+      expList.append(card);
+      reels.push(card);
+    }
+
+    // Skills
+    const skillsList = $('skills-list');
+    skillsList.innerHTML = '';
+    const skillRows = [];
+    for (const row of (resume.skills || [])) {
+      const div = el('div', { class: 'rise' }, [
+        el('dt', { text: row.category || '' }),
+        el('dd', { text: row.items || '' }),
+      ]);
+      skillsList.append(div);
+      skillRows.push(div);
+    }
+
+    // Selected Work
+    const fw = resume.featuredWork || {};
+    const workSection = $('work');
+    if (fw.items && fw.items.length) {
+      workSection.hidden = false;
+      $('work-heading').textContent = fw.heading || 'Selected work';
+      const workList = $('work-list');
+      workList.innerHTML = '';
+      const cards = [];
+      for (const item of fw.items) {
+        const link = safeUrl(item.url);
+        const card = el('div', { class: 'card rise' }, [
+          el('h3', { text: item.title || '' }),
+          el('p', { text: item.description || '' }),
+          item.stack ? el('small', { text: item.stack }) : null,
+          link ? el('div', { class: 'repo-links' }, [el('a', { href: link, target: '_blank', rel: 'noopener', text: 'View project →' })]) : null,
+        ]);
+        workList.append(card);
+        cards.push(card);
+      }
+      observeReveal(cards);
+    } else {
+      workSection.hidden = true;
+    }
+
+    // Intro video
+    const intro = resume.intro || {};
+    if (intro.enabled && Array.isArray(intro.sources) && intro.sources.length) {
+      $('intro-section').hidden = false;
+      $('intro-heading').textContent = intro.heading || '18-second intro';
+      const video = $('intro-video');
+      if (intro.poster) video.setAttribute('poster', intro.poster);
+      if (intro.ariaLabel) video.setAttribute('aria-label', intro.ariaLabel);
+      video.innerHTML = '';
+      for (const src of intro.sources) {
+        if (src && src.src) {
+          video.append(el('source', { src: src.src, type: src.type || 'video/mp4' }));
+        }
+      }
+    }
+
+    // Education & learning
+    const eduList = $('education-list');
+    eduList.innerHTML = '';
+    for (const item of (resume.education || [])) {
+      eduList.append(el('div', {}, [
+        el('dt', { text: item.label || '' }),
+        el('dd', { text: item.value || '' }),
+      ]));
+    }
+
+    // Contact
+    $('em').textContent = state.email;
+    wireCopyButton('cp');
+    const links = $('contact-links');
+    links.innerHTML = '';
+    if (safeUrl(profile.linkedin)) {
+      links.append(el('div', { class: 'copy' }, [
+        el('a', { href: safeUrl(profile.linkedin), target: '_blank', rel: 'noopener', text: profile.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') }),
+      ]));
+    }
+    if (safeUrl(profile.github)) {
+      links.append(el('div', { class: 'copy' }, [
+        el('a', { href: safeUrl(profile.github), target: '_blank', rel: 'noopener', text: profile.github.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') }),
+      ]));
+    }
+    if (meta.resumeUrl) {
+      links.append(el('div', { class: 'copy' }, [
+        el('a', { href: meta.resumeUrl, target: '_blank', rel: 'noopener', download: '', text: `Download resume (${meta.resumeUrl})` }),
+      ]));
+    }
+
+    // Footer
+    const year = new Date().getFullYear();
+    $('footer-copy').textContent = `© ${year} ${profile.name || 'Sagar Shelke'}`;
+    if (meta.lastUpdated) {
+      $('footer-meta').textContent = `Resume updated ${meta.lastUpdated}`;
+    }
+
+    observeReveal([...reels, ...skillRows]);
+  }
+
+  function computeVisibleStats() {
+    const own = state.repos.filter((r) => !r.isFork && !r.isPortfolioRepo);
+    const recentOwn = own.filter((r) => r.isRecent);
+    const stars = own.reduce((sum, r) => sum + (r.stars || 0), 0);
+    const langSet = new Set(own.map((r) => r.language).filter(Boolean));
+    return {
+      ownCount: own.length,
+      recentCount: recentOwn.length,
+      stars,
+      langCount: langSet.size,
+      totalPublic: state.repos.length,
+    };
+  }
+
+  function renderGhStats() {
+    const s = computeVisibleStats();
+    const wrap = $('gh-stats');
+    wrap.innerHTML = '';
+    const items = [
+      { value: String(s.ownCount), label: 'Own public repos' },
+      { value: String(s.recentCount), label: 'Active (last 2 yrs)' },
+      { value: String(s.stars), label: 'Total stars' },
+      { value: String(s.langCount), label: 'Primary languages' },
+    ];
+    for (const item of items) {
+      wrap.append(el('div', {}, [
+        el('b', { text: item.value }),
+        el('span', { text: item.label }),
+      ]));
+    }
+
+    const dot = $('gh-sync-dot');
+    const txt = $('gh-sync-text');
+    if (state.liveUpdated) {
+      dot.classList.add('live');
+      txt.textContent = 'Live from GitHub';
+    } else if (state.syncedAt) {
+      dot.classList.remove('live');
+      txt.textContent = `Synced ${formatSyncTime(state.syncedAt)}`;
+    } else {
+      dot.classList.remove('live');
+      txt.textContent = 'GitHub API';
+    }
+  }
+
+  function getFilteredRepos() {
+    const q = state.query.trim().toLowerCase();
+    return state.repos.filter((r) => {
+      if (r.isPortfolioRepo) return false;
+      if (!state.includeForks && r.isFork) return false;
+      if (state.view === 'recent' && !r.isRecent) return false;
+      if (state.language !== 'ALL') {
+        const langs = [r.language, ...(r.languages || [])].filter(Boolean);
+        if (!langs.includes(state.language)) return false;
+      }
+      if (q) {
+        const hay = [r.name, r.displayName, r.summary, r.language, ...(r.topics || [])]
+          .filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderLanguageChips() {
+    const container = $('lang-filters');
+    container.innerHTML = '';
+    const base = state.repos.filter((r) => !r.isPortfolioRepo && (state.includeForks || !r.isFork) && (state.view === 'all' || r.isRecent));
+    const langs = Array.from(new Set(base.map((r) => r.language).filter(Boolean))).sort();
+    if (state.language !== 'ALL' && !langs.includes(state.language)) {
+      state.language = 'ALL';
+    }
+    for (const lang of langs) {
+      const chip = el('button', {
+        type: 'button',
+        class: 'chip',
+        'aria-pressed': String(state.language === lang),
+        text: lang,
+        onclick: () => {
+          state.language = state.language === lang ? 'ALL' : lang;
+          renderLanguageChips();
+          renderGhGrid();
+        },
+      });
+      container.append(chip);
+    }
+  }
+
+  function renderGhGrid() {
+    const grid = $('gh-grid');
+    grid.innerHTML = '';
+    const repos = getFilteredRepos();
+
+    if (!repos.length) {
+      grid.append(el('div', { class: 'empty-state', style: 'grid-column: 1 / -1' }, [
+        el('p', { text: 'No repositories match your current filter.' }),
+      ]));
+      return;
+    }
+
+    const cards = [];
+    for (const repo of repos) {
+      const badges = [];
+      if (isFreshRepo(repo.pushedAt)) badges.push(el('span', { class: 'badge new', text: 'Recent' }));
+      if (repo.isFork) badges.push(el('span', { class: 'badge fork', text: 'Fork' }));
+      if (repo.isArchived) badges.push(el('span', { class: 'badge', text: 'Archived' }));
+      if (repo.isEmpty) badges.push(el('span', { class: 'badge', text: 'Empty' }));
+
+      const summaryText = repo.summary || (repo.isEmpty ? 'Repository initialized on GitHub — code coming soon.' : 'No description added yet. Click below to explore the code on GitHub.');
+
+      const metaParts = [];
+      if (repo.language) {
+        const dotColor = LANG_COLORS[repo.language] || '#5be3c0';
+        metaParts.push(el('span', {}, [
+          el('span', { class: 'lang-dot', style: `background:${dotColor}` }),
+          repo.language,
+        ]));
+      }
+      if (repo.stars > 0) metaParts.push(el('span', { text: `★ ${repo.stars}` }));
+      if (repo.forks > 0) metaParts.push(el('span', { text: `⑂ ${repo.forks}` }));
+      if (repo.pushedAt) metaParts.push(el('span', { text: `Updated ${formatDate(repo.pushedAt)}` }));
+
+      const topicsWrap = (repo.topics && repo.topics.length)
+        ? el('div', { class: 'repo-topics' }, repo.topics.slice(0, 5).map((t) => el('span', { class: 'topic', text: t })))
+        : null;
+
+      const linkRow = el('div', { class: 'repo-links' });
+      if (safeUrl(repo.url)) {
+        linkRow.append(el('a', { href: safeUrl(repo.url), target: '_blank', rel: 'noopener', text: 'GitHub →' }));
+      }
+      if (safeUrl(repo.homepage)) {
+        linkRow.append(el('a', { href: safeUrl(repo.homepage), target: '_blank', rel: 'noopener', text: 'Live Demo ↗' }));
+      }
+
+      const card = el('article', { class: 'card rise' }, [
+        el('div', { class: 'repo-top' }, [
+          el('h3', { text: repo.displayName || humanizeRepoName(repo.name) }),
+          badges.length ? el('div', { class: 'repo-badges' }, badges) : null,
+        ]),
+        el('p', { text: summaryText }),
+        topicsWrap,
+        el('div', { class: 'repo-meta' }, metaParts),
+        linkRow,
+      ]);
+      grid.append(card);
+      cards.push(card);
+    }
+    observeReveal(cards);
+  }
+
+  function renderGithub() {
+    $('filter-recent').setAttribute('aria-pressed', String(state.view === 'recent'));
+    $('filter-all').setAttribute('aria-pressed', String(state.view === 'all'));
+    $('filter-forks').setAttribute('aria-pressed', String(state.includeForks));
+    renderGhStats();
+    renderLanguageChips();
+    renderGhGrid();
+  }
+
+  function wireFilters() {
+    $('filter-recent').addEventListener('click', () => {
+      state.view = 'recent';
+      renderGithub();
+    });
+    $('filter-all').addEventListener('click', () => {
+      state.view = 'all';
+      renderGithub();
+    });
+    $('filter-forks').addEventListener('click', () => {
+      state.includeForks = !state.includeForks;
+      renderGithub();
+    });
+    $('gh-search').addEventListener('input', (e) => {
+      state.query = e.target.value || '';
+      renderGhGrid();
+    });
+  }
+
+  function normalizeLiveRepo(raw, username) {
+    const portfolioName = `${username}.github.io`.toLowerCase();
+    const homepage = raw.homepage ? (/^https?:\/\//i.test(raw.homepage) ? raw.homepage : `https://${raw.homepage}`) : null;
+    const desc = (raw.description || '').trim() || null;
+    return {
+      id: raw.id,
+      name: raw.name,
+      displayName: humanizeRepoName(raw.name),
+      fullName: raw.full_name,
+      url: raw.html_url,
+      homepage,
+      description: desc,
+      readmeSummary: null,
+      summary: desc,
+      language: raw.language || null,
+      languages: raw.language ? [raw.language] : [],
+      topics: Array.isArray(raw.topics) ? raw.topics : [],
+      stars: Number(raw.stargazers_count || 0),
+      forks: Number(raw.forks_count || 0),
+      isFork: Boolean(raw.fork),
+      isArchived: Boolean(raw.archived),
+      isPortfolioRepo: String(raw.name || '').toLowerCase() === portfolioName,
+      isEmpty: Number(raw.size || 0) === 0,
+      isRecent: isRecentIso(raw.pushed_at),
+      pushedAt: raw.pushed_at,
+    };
+  }
+
+  function mergeLiveRepos(liveRaw, username) {
+    const existingById = new Map(state.repos.map((r) => [r.id, r]));
+    let changed = false;
+    const merged = liveRaw.map((raw) => {
+      const normalized = normalizeLiveRepo(raw, username);
+      const prev = existingById.get(normalized.id);
+      if (!prev) {
+        changed = true;
+        return normalized;
+      }
+      if (
+        prev.pushedAt !== normalized.pushedAt ||
+        prev.stars !== normalized.stars ||
+        prev.description !== normalized.description ||
+        prev.homepage !== normalized.homepage
+      ) {
+        changed = true;
+      }
+      return {
+        ...prev,
+        ...normalized,
+        readmeSummary: prev.readmeSummary,
+        summary: normalized.description || prev.readmeSummary || null,
+        languages: normalized.languages.length ? (prev.languages && prev.languages.length > 1 ? prev.languages : normalized.languages) : (prev.languages || []),
+      };
+    });
+
+    merged.sort((a, b) => String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')));
+    if (changed || !state.repos.length) {
+      state.repos = merged;
+      state.liveUpdated = true;
+      renderGithub();
+    }
+  }
+
+  async function refreshFromGitHubApi(username) {
+    try {
+      const cachedRaw = sessionStorage.getItem(LIVE_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.user === username && Date.now() - cached.at < LIVE_CACHE_TTL_MS && Array.isArray(cached.repos)) {
+          mergeLiveRepos(cached.repos, username);
+          return;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const resp = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=pushed&per_page=100`, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!resp.ok) return;
+      const liveRepos = await resp.json();
+      if (!Array.isArray(liveRepos)) return;
+      try {
+        sessionStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ user: username, at: Date.now(), repos: liveRepos }));
+      } catch (_) {}
+      mergeLiveRepos(liveRepos, username);
+    } catch (_) {
+      // Quietly keep the synced data/github.json snapshot
+    }
+  }
+
+  async function boot() {
+    wireFilters();
+    wireCopyButton('cp');
+    wireCopyButton('cp2');
+
+    if (location.protocol === 'file:') {
+      const n = $('file-notice');
+      n.hidden = false;
+      n.textContent = 'Preview tip: serve this folder over HTTP (for example: python3 -m http.server 8000) so browsers can load data/resume.json and data/github.json.';
+    }
+
+    const [resumeRes, githubRes] = await Promise.allSettled([
+      fetch('./data/resume.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)),
+      fetch('./data/github.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)),
+    ]);
+
+    if (resumeRes.status === 'fulfilled' && resumeRes.value) {
+      renderResume(resumeRes.value);
+    }
+
+    if (githubRes.status === 'fulfilled' && githubRes.value && Array.isArray(githubRes.value.repos)) {
+      state.repos = githubRes.value.repos;
+      state.syncedAt = githubRes.value.syncedAt || null;
+      if (githubRes.value.profile && githubRes.value.profile.login) {
+        state.ghUser = githubRes.value.profile.login;
+      }
+      renderGithub();
+    }
+
+    // Background live check so brand-new GitHub repos appear before the next scheduled sync
+    await refreshFromGitHubApi(state.ghUser);
+  }
+
+  boot();
+})();
 </script>
 </body>
 </html>

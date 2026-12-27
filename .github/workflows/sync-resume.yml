@@ -1,0 +1,53 @@
+name: Sync Resume
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "resume/**"
+      - "resume.pdf"
+      - "resume.docx"
+      - "resume.md"
+      - "resume.txt"
+      - "scripts/parse_resume.py"
+      - ".github/workflows/sync-resume.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-resume
+  cancel-in-progress: false
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF parser dependency
+        run: pip install --quiet pypdf
+
+      - name: Parse resume into data/resume.json
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 scripts/parse_resume.py
+
+      - name: Commit updated data/resume.json if changed
+        run: |
+          if git diff --quiet data/resume.json && [ -z "$(git ls-files --others --exclude-standard data/resume.json)" ]; then
+            echo "No changes to data/resume.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/resume.json
+          git commit -m "chore: update portfolio from resume"
+          git push
