@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T08:49:33Z",
+  "syncedAt": "2026-12-27T08:53:22Z",
   "profile": {
     "login": "sagar-shelke",
     "name": "Sagar Shelke",
@@ -43,6 +43,33 @@
     ]
   },
   "repos": [
+    {
+      "id": 775129439,
+      "name": "sagar-shelke.github.io",
+      "displayName": "Sagar Shelke.github.io",
+      "fullName": "sagar-shelke/sagar-shelke.github.io",
+      "url": "https://github.com/sagar-shelke/sagar-shelke.github.io",
+      "homepage": "https://sagar-shelke.github.io/",
+      "description": "Personal Portfolio",
+      "readmeSummary": null,
+      "summary": "Personal Portfolio",
+      "language": "HTML",
+      "languages": [
+        "HTML"
+      ],
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "isArchived": false,
+      "isPortfolioRepo": true,
+      "isEmpty": false,
+      "isRecent": true,
+      "createdAt": "2024-03-20T20:15:49Z",
+      "updatedAt": "2026-11-25T18:20:56Z",
+      "pushedAt": "2026-12-27T08:53:10Z",
+      "defaultBranch": "main"
+    },
     {
       "id": 1480861899,
       "name": "BitsLogicReelAutomation",
@@ -93,33 +120,6 @@
       "createdAt": "2026-11-10T16:49:55Z",
       "updatedAt": "2026-11-16T19:36:13Z",
       "pushedAt": "2026-11-26T19:50:15Z",
-      "defaultBranch": "main"
-    },
-    {
-      "id": 775129439,
-      "name": "sagar-shelke.github.io",
-      "displayName": "Sagar Shelke.github.io",
-      "fullName": "sagar-shelke/sagar-shelke.github.io",
-      "url": "https://github.com/sagar-shelke/sagar-shelke.github.io",
-      "homepage": "https://sagar-shelke.github.io/",
-      "description": "Personal Portfolio",
-      "readmeSummary": null,
-      "summary": "Personal Portfolio",
-      "language": "HTML",
-      "languages": [
-        "HTML"
-      ],
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "isArchived": false,
-      "isPortfolioRepo": true,
-      "isEmpty": false,
-      "isRecent": true,
-      "createdAt": "2024-03-20T20:15:49Z",
-      "updatedAt": "2026-11-25T18:20:56Z",
-      "pushedAt": "2026-11-25T18:29:02Z",
       "defaultBranch": "main"
     },
     {
