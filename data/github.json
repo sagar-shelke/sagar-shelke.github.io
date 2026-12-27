@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T17:54:06Z",
+  "syncedAt": "2026-12-27T21:59:14Z",
   "profile": {
     "login": "sagar-shelke",
     "name": "Sagar Shelke",
@@ -11,7 +11,7 @@
     "publicRepos": 8,
     "followers": 0,
     "following": 2,
-    "updatedAt": "2026-12-27T08:43:49Z"
+    "updatedAt": "2026-12-27T19:57:59Z"
   },
   "stats": {
     "totalPublicRepos": 8,
@@ -44,6 +44,33 @@
   },
   "repos": [
     {
+      "id": 775129439,
+      "name": "sagar-shelke.github.io",
+      "displayName": "Sagar Shelke.github.io",
+      "fullName": "sagar-shelke/sagar-shelke.github.io",
+      "url": "https://github.com/sagar-shelke/sagar-shelke.github.io",
+      "homepage": "https://sagar-shelke.github.io/",
+      "description": "Personal Portfolio",
+      "readmeSummary": null,
+      "summary": "Personal Portfolio",
+      "language": "Python",
+      "languages": [
+        "Python"
+      ],
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "isArchived": false,
+      "isPortfolioRepo": true,
+      "isEmpty": false,
+      "isRecent": true,
+      "createdAt": "2024-03-20T20:15:49Z",
+      "updatedAt": "2026-12-27T09:53:13Z",
+      "pushedAt": "2026-12-27T17:54:11Z",
+      "defaultBranch": "main"
+    },
+    {
       "id": 1452935882,
       "name": "personal-expense-tracker",
       "displayName": "Personal Expense Tracker",
@@ -68,33 +95,6 @@
       "createdAt": "2026-11-10T16:49:55Z",
       "updatedAt": "2026-11-16T19:36:13Z",
       "pushedAt": "2026-12-27T09:11:04Z",
-      "defaultBranch": "main"
-    },
-    {
-      "id": 775129439,
-      "name": "sagar-shelke.github.io",
-      "displayName": "Sagar Shelke.github.io",
-      "fullName": "sagar-shelke/sagar-shelke.github.io",
-      "url": "https://github.com/sagar-shelke/sagar-shelke.github.io",
-      "homepage": "https://sagar-shelke.github.io/",
-      "description": "Personal Portfolio",
-      "readmeSummary": null,
-      "summary": "Personal Portfolio",
-      "language": "Python",
-      "languages": [
-        "Python"
-      ],
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "isArchived": false,
-      "isPortfolioRepo": true,
-      "isEmpty": false,
-      "isRecent": true,
-      "createdAt": "2024-03-20T20:15:49Z",
-      "updatedAt": "2026-12-27T09:53:13Z",
-      "pushedAt": "2026-12-27T08:53:26Z",
       "defaultBranch": "main"
     },
     {
